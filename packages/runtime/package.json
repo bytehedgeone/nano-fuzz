@@ -4,15 +4,19 @@
   "publisher": "penrose",
   "version": "0.3.6",
   "description": "Runtime support and types for NaNofuzz",
+  "homepage": "https://github.com/bytehedgeone/nano-fuzz/tree/main/packages/runtime",
+  "bugs": {
+    "url": "https://github.com/bytehedgeone/nano-fuzz/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/nanofuzz/nanofuzz.git",
+    "url": "https://github.com/bytehedgeone/nano-fuzz.git",
     "directory": "packages/runtime"
   },
   "main": "build/cjs/index.js",
   "module": "build/esm/index.js",
   "types": "build/cjs/index.d.ts",
-  "author": "The NaNofuzz Team @ Carnegie Mellon University",
+  "author": "ByteHedge One",
   "license": "MIT",
   "scripts": {
     "checkver": "node checkVer.js",

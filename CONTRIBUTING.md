@@ -1,56 +1,53 @@
 # Contributing to NaNofuzz
 
-<!-- toc -->
+Thank you for your interest in contributing. This guide covers local setup, development workflow, and how to submit changes to [bytehedgeone/nano-fuzz](https://github.com/bytehedgeone/nano-fuzz).
+
+## Table of Contents
 
 - [Prerequisites](#prerequisites)
 - [Setup](#setup)
 - [Development](#development)
-- [Contributing](#contributing)
-- [Release](#release)
-
-<!-- tocstop -->
+- [Submitting Changes](#submitting-changes)
+- [Release Process](#release-process)
 
 ## Prerequisites
 
-Since NaNofuzz is a Visual Studio Code extension, we assume throughout this document that you are using Visual Studio Code as your IDE.
+NaNofuzz is a Visual Studio Code extension. We recommend using VS Code as your primary IDE.
 
-### Developing in Codespaces
+### GitHub Codespaces
 
-You can use GitHub Codespaces to develop NaNofuzz.
-The `nanofuzz/nanofuzz` repository is already configured for this to work without any changes.
+This repository is configured for [GitHub Codespaces](https://github.com/features/codespaces). Open the repo and select **Code → Codespaces → Create codespace on main** to start developing immediately.
 
-### Developing Locally (all platforms)
+### Local development
 
-Be sure you have these tools installed:
+Install the following tools:
 
-- [Git][]
-- [Node.js][] v22+ (if using Linux or Mac, we recommend installing via [nvm][])
-- [Yarn][] v1.x
+- [Git](https://git-scm.com/downloads)
+- [Node.js](https://nodejs.org/) v22+
+- [Yarn](https://classic.yarnpkg.com/) v1.x
 
-If you're using [Nix][], all dependencies other than Git will be automatically provided by the `flake.nix` file in this repo once you've cloned it.
+On Linux or macOS, we recommend installing Node.js via [nvm](https://github.com/nvm-sh/nvm).
 
-### Developing in Windows WSL
+If you use [Nix](https://nixos.org/), dependencies are provided by `flake.nix` after cloning the repository.
 
-Here are some WSL-specific guides:
+### Windows (WSL)
 
-- [Guide for installing nvm and Node.js][]
-- [Guide for installing Yarn][]
+- [Install nvm and Node.js on WSL](https://logfetch.com/install-node-npm-wsl2/)
+- [Install Yarn on WSL](https://dev.to/bonstine/installing-yarn-on-wsl-38p2)
 
 ## Setup
 
-Once you've installed all prerequisites, [clone][] [this repo][] in VS Code.
-The rest of this document assumes you are running commands from the root directory of your repo from the terminal in VS Code, unless otherwise specified.
-Next [install dependencies][]:
+Clone the repository and install dependencies from the project root:
 
 ```sh
-yarn
+git clone https://github.com/bytehedgeone/nano-fuzz.git
+cd nano-fuzz
+yarn install
 ```
 
 ## Development
 
 ### Build
-
-Build NaNofuzz:
 
 ```sh
 yarn build
@@ -58,147 +55,89 @@ yarn build
 
 ### Test
 
-Test NaNofuzz:
-
 ```sh
 yarn test
 ```
 
-### Run
+### Run the extension locally
 
-To run the local version of the NaNofuzz extension:
+1. Build the extension: `yarn build`
+2. Press `F5` to launch the Extension Development Host (the window title includes `[Extension Development Host]`)
+3. Clone the [examples repository](https://github.com/nanofuzz/nanofuzz-examples) for sample programs to test against:
 
-- Build NaNofuzz (`yarn build`)
-- Press `Fn`+`F5` to open a new VS Code window running VSC's Extension Development Host. (Note that the top of the new window says `[Extension Development Host]`)
-- The first time you do this, [clone]() a repo like `nanofuzz/nanofuzz-examples` so that you have some programs available for testing your changes to NaNofuzz.
-  - ```sh
-    git clone https://github.com/nanofuzz/nanofuzz-examples.git
-    ```
-- Click `File->Add folder to workspace` and select the cloned folder (e.g., `nanofuzz-examples`.
-- Note: It might take a few minutes for the Extension Host to start the extension in development.
-- If you cloned `nanofuzz-examples`, run `yarn` to install its dependencies.
-- Click the `NaNofuzz...` button above one of the example functions to start NaNofuzz.
-- Some debug info may be found in the main VSC window's debug console.
-- To test a new build of NaNofuzz
-  - Close the Extension Development Host VSC window
-  - Stop debugging in the main VSC window where you are developing NaNofuzz
-  - Repeat the process above
+   ```sh
+   git clone https://github.com/nanofuzz/nanofuzz-examples.git
+   ```
 
-## Contributing
+4. In the Extension Development Host, use **File → Add Folder to Workspace** and select the cloned examples folder
+5. Run `yarn` inside the examples folder to install its dependencies
+6. Click the **NaNofuzz** button above an exported function to start fuzzing
 
-NaNofuzz is an open science project that aims to help software engineers write
-better tests that find more bugs in less time during active development. Community 
-contributions that align with these aims are important to our project,
-and we encourage folks to collaborate with us to make NaNofuzz better!
+To test a new build, close the Extension Development Host, stop debugging in your main VS Code window, rebuild, and press `F5` again.
 
-### Creating your fork
+Debug output appears in the main window's Debug Console.
 
-If you'd like to make a change and contribute it back to the project, but you
-don't have write permissions to this repository, you'll need to [create a
-fork][]. Click the **Fork** button in the top-right corner of the `nanofuzz/nanofuzz` repo's home page.
+## Submitting Changes
 
-You should already have a clone of this repo if you followed the instructions at
-the start of this document, so now you simply need to add your fork as another
-[remote][]:
+NaNofuzz is an open-science project focused on helping developers write better tests during active development. Contributions that align with that goal are welcome.
+
+### Fork and branch
+
+If you do not have write access, [fork the repository](https://github.com/bytehedgeone/nano-fuzz/fork) and add your fork as a remote:
 
 ```sh
-git remote add fork https://github.com/<your-github-account-name>/nanofuzz.git
+git remote add fork https://github.com/<your-github-username>/nano-fuzz.git
 ```
 
-### Finding an issue to work on
+Create a feature branch:
 
-Check out our list of [good first issues][].
+```sh
+git switch --create <branch-name>
+git push --set-upstream fork <branch-name>
+```
 
-- Before working on a particular issue, let us know that you are interested in it by commenting
-  in the issue so we can provide guidance and background that might help you with the change.
+### Find work
 
-- Create a separate [branch][] in your forked repo to work on the issue:
+Browse [open issues](https://github.com/bytehedgeone/nano-fuzz/issues). Comment on an issue before starting work so maintainers can provide context and avoid duplicate effort.
 
-  ```sh
-  git switch --create <my-branch>
-  git push --set-upstream fork <my-branch>
-  ```
-
-### Merging new changes from upstream
-
-If you need to merge new changes from upstream (i.e. the original NaNofuzz repo):
+### Sync with upstream
 
 ```sh
 git fetch origin main:main
 git merge main
 ```
 
-After running the above, manage any [merge conflicts][], [commit][] to your
-branch, and then [push][] to your fork:
+Resolve any merge conflicts, commit, and push to your fork.
 
-```sh
-git push
-```
+### Write tests
 
-### Adding tests
+Add or update `.test.ts` files for new behavior and regressions. We use [Jasmine](https://jasmine.github.io/) for unit tests.
 
-For most PRs, it can be helpful to add tests that help verify the correctness of new features and that help ensure existing features don't break in future changes. Tests can be added to new or existing `.test.ts` files. We currently use Jasmine for NaNofuzz' unit tests, partially because Jest prohibits hooking `require()`, which NaNofuzz currently uses to transpile TypeScript on-the-fly during module loads.
+### Open a pull request
 
-### Opening a pull request (PR)
+When your change is ready:
 
-When your work is ready for review:
+1. Open a pull request from your fork to `bytehedgeone/nano-fuzz`
+2. Prefix the title with `feat:`, `fix:`, or `chore:` following [Conventional Commits](https://www.conventionalcommits.org/)
+3. Use `[WIP]` and mark the PR as a draft for work in progress
+4. Describe the change, rationale, and linked issues
+5. Confirm tests pass locally: `yarn test`
 
-- [Open a pull request][] (PR) by clicking on the **Contribute** button on the
-  homepage of your forked repo
-  (`https://github.com/<your-github-account-name>/nanofuzz`).
-- Put `fix:` or `feat:` or `chore:` at the beginning of the PR title depending on if it's a
-  fix or a feature. We follow [conventional commit guidelines][].
-- If the change is a work in progress not yet ready for review, create the PR as a draft and prefix the title with `[WIP]`.
-- Document your changes and rationale for the change in the PR's description (including a link to any issues you PR addresses).
-- Make sure the system passes the regression tests locally (`yarn test`).
-- If you have permission, request review from the relevant maintainer. Otherwise, we'll take a look at your PR unless the PR is a draft and has the prefix `[WIP]`.
-- A maintainer might give tips or suggestions in the discussion that you might consider and address prior to the change being merged.
-- Once your PR is approved, a maintainer will merge it. Congratulations on a successful contribution!
+A maintainer will review your PR. Once approved, it will be merged. If you run into problems, open an issue.
 
-If you hit any snags in the process, run into bugs, or just have questions, please open an issue.
+## Release Process
 
-## Release
+The project uses [semantic versioning](https://semver.org/) with a shared version across all packages. Releases typically follow merged `feat:` pull requests.
 
-Our repo uses [semantic versioning][] and maintains the same version number for all packages. Generally speaking, we release new versions whenever new features are introduced (PRs with `feat` tag). Here are the steps for creating new releases.
+1. Ensure `main` is clean and up to date
+2. Create a version branch: `git switch --create vX.Y.Z`
+3. Bump the version in `package.json` and `packages/runtime/package.json` (they must match)
+4. Build and test: `yarn build && yarn test`
+5. Build the runtime package: `cd packages/runtime && yarn build && cd ../..`
+6. Commit and push: `git add . && git commit -m "chore: update version to vX.Y.Z" && git push`
+7. Open a PR titled `chore: update version to vX.Y.Z` and merge after CI passes
+8. Create a GitHub tag and [release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) for `vX.Y.Z`
+9. Publish the VS Code extension: `yarn run publish`
+10. Publish the npm package if needed: `cd packages/runtime && npm publish --access public`
 
-- Make sure all PRs for the upcoming release are merged. Switch to `main` and check `git status` to make sure it's clean and up-to-date.
-- Create a new version branch (`git checkout -b "vX.Y.Z"`)
-- Increment the version number in `package.json` and `./packages/runtime/package.json` and ensure the versions match in both files.
-- Build and run NaNofuzz tests (`yarn build` and `yarn test`)
-- Build the npm runtime package (`cd packages/runtime`, `yarn build`, `cd ../..`)
-- Stage commit and push to the remote branch (`git add .`, `git commit -m "chore: update version to vX.Y.Z"`, and `git push`)
-- Open a new PR with title `chore: update version to vX.Y.Z` and merge after CI passes.
-- Create a new GitHub tag and [GitHub release][] in the format `vX.Y.Z`.
-- Push the new version to VSC Marketplace (`yarn run publish`)
-- If needed, push the new npm package to npm (`cd packages/runtime`, `npm publish --access public`, `cd ../..`)
-- Clone the [NaNofuzz playground](https://github.com/nanofuzz/nanofuzz-examples)
-  - If needed, upgrade the `@nanofuzz/runtime` package: `yarn update @nanofuzz/runtime@X.Y.Z`
-  - Ensure the version of the NaNofuzz extension loaded is the new one
-  - Stage, commit, and push the updated `package.json` and `yarn.lock`
-  - Make sure all the examples still work. (Note: running the examples will generate a lot of `.json` files you probably don't want to commit)
-
-[branch]: https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging
-[ci]: https://docs.github.com/en/actions
-[clone]: https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository
-[commit]: https://github.com/git-guides/git-commit
-[conventional commit guidelines]: https://www.conventionalcommits.org/en/v1.0.0/
-[create a fork]: https://docs.github.com/en/get-started/quickstart/fork-a-repo
-[git]: https://git-scm.com/downloads
-[good first issues]: https://github.com/nanofuzz/nanofuzz/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22
-[guide for installing nvm and node.js]: https://logfetch.com/install-node-npm-wsl2/
-[guide for installing yarn]: https://dev.to/bonstine/installing-yarn-on-wsl-38p2
-[homebrew]: https://brew.sh/
-[install dependencies]: https://classic.yarnpkg.com/en/docs/installing-dependencies
-[merge conflicts]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line
-[nix]: https://nixos.org/
-[node.js]: https://nodejs.org/en/download/
-[npm]: https://www.npmjs.com/
-[nvm]: https://github.com/nvm-sh/nvm
-[open a pull request]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request
-[prettier]: https://prettier.io/
-[push]: https://github.com/git-guides/git-push
-[remote]: https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes
-[this repo]: https://github.com/nanofuzz/nanofuzz
-[yarn]: https://classic.yarnpkg.com/lang/en/docs/install/
-[semantic versioning]: https://semver.org
-[github release]: https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository
+After publishing, update the [examples repository](https://github.com/nanofuzz/nanofuzz-examples) to use the new `@nanofuzz/runtime` version and verify all examples still work.

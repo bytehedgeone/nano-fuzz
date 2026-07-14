@@ -1,5 +1,23 @@
-# NaNofuzz runtime support package
+# @nanofuzz/runtime
 
-This npm package provides the runtime support and types necessary for NaNofuzz tests to be executed outside of Visual Studio Code; e.g., in CI.
+Runtime support and TypeScript types for executing NaNofuzz tests outside Visual Studio Code—for example, in CI pipelines.
 
-To install the package, run `yarn add @nanofuzz/runtime` or `npm install @nanofuzz/runtime`.
+## Installation
+
+```bash
+# npm
+npm install @nanofuzz/runtime --save-dev
+
+# yarn
+yarn add @nanofuzz/runtime --dev
+```
+
+## Usage
+
+NaNofuzz exports pinned tests to Jest format. This package provides the runtime helpers and types those generated tests depend on when run from the command line or in CI.
+
+For setup instructions and extension configuration, see the [main repository](https://github.com/bytehedgeone/nano-fuzz).
+
+## License
+
+MIT

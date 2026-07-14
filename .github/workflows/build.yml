@@ -1,37 +1,53 @@
-name: Build
+name: CI
+
 on:
   pull_request:
   push:
     branches:
       - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  buildandtest:
+  build-and-test:
+    name: Build and test (${{ matrix.runner }})
     strategy:
+      fail-fast: false
       matrix:
         runner: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.runner }}
     steps:
-      # Visual Studio Code Extension
       - name: Checkout
-        uses: actions/checkout@v2
-      - uses: actions/setup-node@v4
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: yarn
-      - name: Install packages
-        run: yarn
-      - name: Run all builds
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build extension
         run: yarn build
-      - name: Run all tests
+
+      - name: Run tests
         run: yarn test
 
-      # npm runtime package
-      - name: Install packages
+      - name: Install runtime package dependencies
         working-directory: packages/runtime
-        run: yarn
-      - name: Check for matching version numbers
+        run: yarn install --frozen-lockfile
+
+      - name: Verify runtime package version
         working-directory: packages/runtime
         run: yarn run checkver
-      - name: Build npm package
+
+      - name: Build runtime package
         working-directory: packages/runtime
         run: yarn build

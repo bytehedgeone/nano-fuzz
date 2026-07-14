@@ -1,10 +1,13 @@
 # NaNofuzz
 
+[![CI](https://github.com/bytehedgeone/nano-fuzz/actions/workflows/build.yml/badge.svg)](https://github.com/bytehedgeone/nano-fuzz/actions/workflows/build.yml)
 [![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/penrose.nanofuzz?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=penrose.nanofuzz)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Repository](https://img.shields.io/badge/GitHub-bytehedgeone%2Fnano--fuzz-181717?logo=github)](https://github.com/bytehedgeone/nano-fuzz)
 
 **NaNofuzz** is a fast, easy-to-use Automatic Test sUite Generator (ATUG) for TypeScript. It combines human insight, heuristics, and property checking to help you reach working code faster. Use it during development and testing directly inside [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=penrose.nanofuzz).
+
+Maintained by [ByteHedge One](https://github.com/bytehedgeone). Originally developed at Carnegie Mellon University.
 
 ![NaNofuzz Screenshot](https://github.com/user-attachments/assets/7655c0c7-96ee-4251-b383-77023c68f3da)
 
